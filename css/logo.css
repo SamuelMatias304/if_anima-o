@@ -1,0 +1,72 @@
+/* Centraliza o conteúdo no meio da tela */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: white;
+  margin: 0;
+}
+
+/* Container da logo com layout em grade */
+.logo {
+  display: grid;
+  grid-template-columns: repeat(3, 40px); /* 3 colunas de 40px */
+  grid-template-rows: repeat(4, 40px);    /* 4 linhas de 40px */
+  gap: 10px;                               /* Espaçamento entre blocos */
+}
+
+/* Estilo do círculo vermelho com animação de queda */
+.circulo-vermelho {
+  width: 40px;
+  height: 40px;
+  background-color: red;
+  border-radius: 50%; /* Deixa redondo */
+  animation: cair 0.6s ease-out forwards; /* Aplica animação */
+  transform: translateY(-120px); /* Começa fora da tela */
+}
+
+/* Animação de queda do círculo vermelho */
+@keyframes cair {
+  0%   { transform: translateY(-120px); }
+  60%  { transform: translateY(10px); }
+  80%  { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
+/* Estilo dos blocos verdes com animação de entrada */
+.bloco {
+  width: 40px;
+  height: 40px;
+  background-color: rgb(82, 182, 82);
+  border-radius: 5px;
+  opacity: 0;                 /* Invisível no início */
+  transform: scale(0.5);      /* Começa menor */
+  animation: aparecer 0.4s ease-out forwards;
+}
+
+/* Animação de aparecimento (fade + zoom) */
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Espaços vazios transparentes (não visíveis) */
+.vazio {
+  background: transparent;
+  width: 40px;
+  height: 40px;
+}
+
+/* Delays nas animações para um efeito de entrada em cascata */
+.logo .bloco:nth-child(2)  { animation-delay: 0.1s; }
+.logo .bloco:nth-child(3)  { animation-delay: 0.2s; }
+.logo .bloco:nth-child(4)  { animation-delay: 0.3s; }
+.logo .bloco:nth-child(5)  { animation-delay: 0.4s; }
+.logo .bloco:nth-child(7)  { animation-delay: 0.5s; }
+.logo .bloco:nth-child(8)  { animation-delay: 0.6s; }
+.logo .bloco:nth-child(9)  { animation-delay: 0.7s; }
+.logo .bloco:nth-child(10) { animation-delay: 0.8s; }
+.logo .bloco:nth-child(11) { animation-delay: 0.9s; }
